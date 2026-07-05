@@ -592,8 +592,45 @@ function slugify(text) {
         .replace(/-+/g, "-");
 }
 
+
+function showPageLoader() {
+    document.body.classList.add("is-loading");
+}
+
+function hidePageLoader() {
+    window.setTimeout(() => {
+        document.body.classList.add("page-ready");
+        document.body.classList.remove("is-loading", "is-transitioning");
+    }, 120);
+}
+
+function bindPageTransitions() {
+    $(document).off("click.pageTransition", "a[href$='.html']");
+    $(document).on("click.pageTransition", "a[href$='.html']", function (event) {
+        const href = $(this).attr("href");
+        const isModifiedClick = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.which === 2;
+        const opensElsewhere = $(this).attr("target") === "_blank";
+        const currentFile = window.location.pathname.split("/").pop() || "index.html";
+
+        if (!href || href === currentFile || isModifiedClick || opensElsewhere) {
+            return;
+        }
+
+        event.preventDefault();
+        document.body.classList.add("is-transitioning", "is-loading");
+
+        window.setTimeout(() => {
+            window.location.href = href;
+        }, 180);
+    });
+
+    window.addEventListener("pageshow", hidePageLoader);
+}
+
 $(document).ready(function () {
     applyThemeSettings();
+    bindPageTransitions();
+    hidePageLoader();
 
     $(document).on("click", "#mobileNavToggle", function () {
         $("#sidebar").toggleClass("open");
@@ -603,3 +640,5 @@ $(document).ready(function () {
         $("#sidebar").removeClass("open");
     });
 });
+
+
