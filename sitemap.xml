@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://fazal305.github.io/cms-admin-panel/</loc>
+  </url>
+  <url>
+    <loc>https://fazal305.github.io/cms-admin-panel/users.html</loc>
+  </url>
+  <url>
+    <loc>https://fazal305.github.io/cms-admin-panel/roles.html</loc>
+  </url>
+  <url>
+    <loc>https://fazal305.github.io/cms-admin-panel/media-library.html</loc>
+  </url>
+  <url>
+    <loc>https://fazal305.github.io/cms-admin-panel/categories.html</loc>
+  </url>
+  <url>
+    <loc>https://fazal305.github.io/cms-admin-panel/analytics.html</loc>
+  </url>
+  <url>
+    <loc>https://fazal305.github.io/cms-admin-panel/notifications.html</loc>
+  </url>
+  <url>
+    <loc>https://fazal305.github.io/cms-admin-panel/settings.html</loc>
+  </url>
+  <url>
+    <loc>https://fazal305.github.io/cms-admin-panel/audit-log.html</loc>
+  </url>
+</urlset>
