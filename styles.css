@@ -228,6 +228,7 @@ a {
 .form-panel,
 .chart-panel {
   padding: 18px;
+  min-width: 0;
 }
 
 .metric-card {
