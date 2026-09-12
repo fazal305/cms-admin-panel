@@ -15,6 +15,8 @@ CMS Admin Panel is a multi-page browser application that demonstrates enterprise
 
 The project is designed as a professional SaaS-style control panel for managing users, roles, media assets, categories, notifications, analytics, settings, and audit activity.
 
+This is a domain adaptation of a shared admin-dashboard shell also used in a [CRM](https://github.com/fazal305/crm-dashboard) and an [HR portal](https://github.com/fazal305/hr-management-portal); see [school-management-dashboard](https://github.com/fazal305/school-management-dashboard) for the most complete build of that system.
+
 ## Pages
 
 - Dashboard: `index.html`
