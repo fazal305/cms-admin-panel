@@ -505,10 +505,11 @@ canvas {
   border-color: rgba(251, 113, 133, 0.36);
 }
 
-
 body::before,
 body::after {
-  transition: opacity 180ms ease, visibility 180ms ease;
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease;
 }
 
 body:not(.page-ready)::before,
@@ -518,8 +519,16 @@ body.is-loading::before {
   inset: 0;
   z-index: 3000;
   background:
-    radial-gradient(circle at 35% 30%, rgba(34, 211, 238, 0.18), transparent 28%),
-    radial-gradient(circle at 65% 45%, rgba(168, 85, 247, 0.18), transparent 30%),
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(34, 211, 238, 0.18),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 65% 45%,
+      rgba(168, 85, 247, 0.18),
+      transparent 30%
+    ),
     var(--bg);
 }
 
@@ -539,8 +548,14 @@ body.is-loading::after {
   text-align: center;
   text-transform: uppercase;
   transform: translate(-50%, -50%);
-  background:
-    radial-gradient(circle, transparent 55%, var(--cyan) 57%, var(--cyan) 63%, transparent 65%) top center / 44px 44px no-repeat;
+  background: radial-gradient(
+      circle,
+      transparent 55%,
+      var(--cyan) 57%,
+      var(--cyan) 63%,
+      transparent 65%
+    )
+    top center / 44px 44px no-repeat;
   animation: loaderPulse 900ms ease-in-out infinite;
 }
 
@@ -561,7 +576,9 @@ body.is-loading::after {
 .main-content {
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 220ms ease, transform 220ms ease;
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
 }
 
 body.page-ready .main-content {
@@ -575,7 +592,8 @@ body.is-transitioning .main-content {
 }
 
 @keyframes loaderPulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.72;
     filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.28));
   }
@@ -650,4 +668,3 @@ body.is-transitioning .main-content {
     padding: 14px;
   }
 }
-

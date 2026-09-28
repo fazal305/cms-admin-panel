@@ -1,8 +1,10 @@
 function renderPermissionChecklist(selectedPermissions) {
-    const selected = selectedPermissions || [];
+  const selected = selectedPermissions || [];
 
-    $("#permissionChecklist").html(
-        permissionsCatalog.map((permission) => `
+  $("#permissionChecklist").html(
+    permissionsCatalog
+      .map(
+        (permission) => `
       <label class="form-check mb-2">
         <input
           class="form-check-input role-permission"
@@ -12,32 +14,37 @@ function renderPermissionChecklist(selectedPermissions) {
         >
         <span class="form-check-label">${escapeHtml(permission.label)}</span>
       </label>
-    `).join("")
-    );
+    `,
+      )
+      .join(""),
+  );
 }
 
 function getRoleUsageCount(roleId) {
-    const workspace = loadWorkspace();
-    return workspace.users.filter((user) => user.roleId === roleId).length;
+  const workspace = loadWorkspace();
+  return workspace.users.filter((user) => user.roleId === roleId).length;
 }
 
 function renderRoles() {
-    const workspace = loadWorkspace();
+  const workspace = loadWorkspace();
 
-    if (!workspace.roles.length) {
-        $("#rolesList").html(renderEmptyState("No roles have been created yet."));
-        return;
-    }
+  if (!workspace.roles.length) {
+    $("#rolesList").html(renderEmptyState("No roles have been created yet."));
+    return;
+  }
 
-    $("#rolesList").html(
-        workspace.roles.map((role) => {
-            const usageCount = getRoleUsageCount(role.id);
-            const permissionLabels = role.permissions.map((permissionId) => {
-                const permission = permissionsCatalog.find((item) => item.id === permissionId);
-                return permission ? permission.label : permissionId;
-            });
+  $("#rolesList").html(
+    workspace.roles
+      .map((role) => {
+        const usageCount = getRoleUsageCount(role.id);
+        const permissionLabels = role.permissions.map((permissionId) => {
+          const permission = permissionsCatalog.find(
+            (item) => item.id === permissionId,
+          );
+          return permission ? permission.label : permissionId;
+        });
 
-            return `
+        return `
         <div class="col-12 col-xl-6">
           <article class="role-card h-100">
             <div class="d-flex align-items-start justify-content-between gap-3 mb-2">
@@ -51,9 +58,13 @@ function renderRoles() {
             <p class="metric-note">${escapeHtml(role.description)}</p>
 
             <div class="mb-3">
-              ${permissionLabels.map((label) => `
+              ${permissionLabels
+                .map(
+                  (label) => `
                 <span class="permission-badge">${escapeHtml(label)}</span>
-              `).join("")}
+              `,
+                )
+                .join("")}
             </div>
 
             <div class="action-row">
@@ -63,118 +74,126 @@ function renderRoles() {
           </article>
         </div>
       `;
-        }).join("")
-    );
+      })
+      .join(""),
+  );
 }
 
 function createRole() {
-    const workspace = loadWorkspace();
-    const id = $("#roleId").val();
-    const name = $("#roleName").val().trim();
-    const description = $("#roleDescription").val().trim();
-    const permissions = $(".role-permission:checked").map(function () {
-        return $(this).val();
-    }).get();
+  const workspace = loadWorkspace();
+  const id = $("#roleId").val();
+  const name = $("#roleName").val().trim();
+  const description = $("#roleDescription").val().trim();
+  const permissions = $(".role-permission:checked")
+    .map(function () {
+      return $(this).val();
+    })
+    .get();
 
-    if (!name || !description) {
-        showStatus("Role name and description are required.", "warning");
-        return;
-    }
+  if (!name || !description) {
+    showStatus("Role name and description are required.", "warning");
+    return;
+  }
 
-    if (!permissions.length) {
-        showStatus("Select at least one permission.", "warning");
-        return;
-    }
+  if (!permissions.length) {
+    showStatus("Select at least one permission.", "warning");
+    return;
+  }
 
-    if (id) {
-        const role = workspace.roles.find((item) => item.id === id);
-        if (!role) return;
+  if (id) {
+    const role = workspace.roles.find((item) => item.id === id);
+    if (!role) return;
 
-        role.name = name;
-        role.description = description;
-        role.permissions = permissions;
+    role.name = name;
+    role.description = description;
+    role.permissions = permissions;
 
-        saveWorkspace(workspace);
-        addAuditLog("Roles", "Updated role", `Updated role ${name}`);
-        showStatus("Role updated successfully.", "success");
-    } else {
-        workspace.roles.unshift({
-            id: generateId("role"),
-            name,
-            description,
-            permissions,
-            createdAt: getTodayDate()
-        });
+    saveWorkspace(workspace);
+    addAuditLog("Roles", "Updated role", `Updated role ${name}`);
+    showStatus("Role updated successfully.", "success");
+  } else {
+    workspace.roles.unshift({
+      id: generateId("role"),
+      name,
+      description,
+      permissions,
+      createdAt: getTodayDate(),
+    });
 
-        saveWorkspace(workspace);
-        addAuditLog("Roles", "Created role", `Created role ${name}`);
-        showStatus("Role created successfully.", "success");
-    }
+    saveWorkspace(workspace);
+    addAuditLog("Roles", "Created role", `Created role ${name}`);
+    showStatus("Role created successfully.", "success");
+  }
 
-    resetRoleForm();
-    renderRoles();
+  resetRoleForm();
+  renderRoles();
 }
 
 function editRole(id) {
-    const workspace = loadWorkspace();
-    const role = workspace.roles.find((item) => item.id === id);
+  const workspace = loadWorkspace();
+  const role = workspace.roles.find((item) => item.id === id);
 
-    if (!role) return;
+  if (!role) return;
 
-    $("#roleFormTitle").text("Edit Role");
-    $("#roleId").val(role.id);
-    $("#roleName").val(role.name);
-    $("#roleDescription").val(role.description);
-    renderPermissionChecklist(role.permissions);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  $("#roleFormTitle").text("Edit Role");
+  $("#roleId").val(role.id);
+  $("#roleName").val(role.name);
+  $("#roleDescription").val(role.description);
+  renderPermissionChecklist(role.permissions);
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function deleteRole(id) {
-    const workspace = loadWorkspace();
-    const role = workspace.roles.find((item) => item.id === id);
+  const workspace = loadWorkspace();
+  const role = workspace.roles.find((item) => item.id === id);
 
-    if (!role) return;
+  if (!role) return;
 
-    const usageCount = getRoleUsageCount(id);
+  const usageCount = getRoleUsageCount(id);
 
-    if (usageCount > 0) {
-        showStatus(`Cannot delete ${role.name}. It is assigned to ${usageCount} user${usageCount === 1 ? "" : "s"}.`, "warning");
-        return;
-    }
+  if (usageCount > 0) {
+    showStatus(
+      `Cannot delete ${role.name}. It is assigned to ${usageCount} user${usageCount === 1 ? "" : "s"}.`,
+      "warning",
+    );
+    return;
+  }
 
-    if (!confirm(`Delete role ${role.name}?`)) {
-        return;
-    }
+  if (!confirm(`Delete role ${role.name}?`)) {
+    return;
+  }
 
-    workspace.roles = workspace.roles.filter((item) => item.id !== id);
+  workspace.roles = workspace.roles.filter((item) => item.id !== id);
 
-    if (workspace.settings.defaultRoleId === id) {
-        workspace.settings.defaultRoleId = workspace.roles[0] ? workspace.roles[0].id : "";
-    }
+  if (workspace.settings.defaultRoleId === id) {
+    workspace.settings.defaultRoleId = workspace.roles[0]
+      ? workspace.roles[0].id
+      : "";
+  }
 
-    saveWorkspace(workspace);
-    addAuditLog("Roles", "Deleted role", `Deleted role ${role.name}`);
-    showStatus("Role deleted successfully.", "success");
-    renderRoles();
+  saveWorkspace(workspace);
+  addAuditLog("Roles", "Deleted role", `Deleted role ${role.name}`);
+  showStatus("Role deleted successfully.", "success");
+  renderRoles();
 }
 
 function resetRoleForm() {
-    $("#roleFormTitle").text("Add Role");
-    $("#roleForm")[0].reset();
-    $("#roleId").val("");
-    renderPermissionChecklist([]);
+  $("#roleFormTitle").text("Add Role");
+  $("#roleForm")[0].reset();
+  $("#roleId").val("");
+  renderPermissionChecklist([]);
 }
 
 $(document).ready(function () {
-    $("#sidebarMount").html(renderSidebar("roles"));
-    setActiveNav();
-    renderPermissionChecklist([]);
-    renderRoles();
+  $("#sidebarMount").html(renderSidebar("roles"));
+  setActiveNav();
+  renderPermissionChecklist([]);
+  renderRoles();
 
-    $("#roleForm").on("submit", function (event) {
-        event.preventDefault();
-        createRole();
-    });
+  $("#roleForm").on("submit", function (event) {
+    event.preventDefault();
+    createRole();
+  });
 
-    $("#resetRoleForm").on("click", resetRoleForm);
+  $("#resetRoleForm").on("click", resetRoleForm);
 });
